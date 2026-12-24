@@ -190,6 +190,11 @@ public class CppScriptLoader {
             return raw.substring(3, raw.length() - 2);
         }
 
+        @Override
+            public Object visitBoolExpr(CPPRecipeParser.BoolExprContext ctx) {
+            return Boolean.parseBoolean(ctx.BOOL().getText());
+        }
+
         private String stripQuotes(String raw) {
             String unquoted = raw.substring(1, raw.length() - 1);
             return unquoted.replace("\\\"", "\"");

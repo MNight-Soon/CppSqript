@@ -41,6 +41,7 @@ expr
     | INT                                   # IntExpr
     | FLOAT                                 # FloatExpr
     | CHAR                                  # CharExpr
+    | BOOL                                  # BoolExpr
     | ID                                    # VarExpr
     | '{' CHAR ',' expr '}'                 # PairExpr
     | '{' (expr (',' expr)*)? '}'           # ArrayExpr
@@ -52,6 +53,7 @@ BLOCK_COMMENT : '/*' .*? '*/' -> skip ;
 LINE_COMMENT : '//' ~[\r\n]* -> skip ;
 
 RAW_STRING : 'R"(' .*? ')"' ;
+BOOL : 'true' | 'false' ;
 CHAR : '\'' ~['\r\n] '\'' ;
 STRING : '"' ( '\\"' | ~["\r\n] )* '"' ;
 FLOAT : [0-9]+ '.' [0-9]+ 'f'? ;

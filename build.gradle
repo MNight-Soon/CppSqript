@@ -118,8 +118,9 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    antlr 'org.antlr:antlr4:4.13.1'
-    implementation 'org.antlr:antlr4-runtime:4.13.1'
+    antlr "org.antlr:antlr4:${antlrVersion}"
+    implementation "org.antlr:antlr4-runtime:${antlrVersion}"
+    jarJar "org.antlr:antlr4-runtime:${antlrVersion}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -181,4 +182,10 @@ sourceSets {
             srcDirs += ["build/generated-src/antlr/main"]
         }
     }
+}
+
+def apiConfig = configurations.findByName('api')
+def antlrConfig = configurations.findByName('antlr')
+if (apiConfig != null && antlrConfig != null) {
+    apiConfig.setExtendsFrom(apiConfig.getExtendsFrom().findAll { it != antlrConfig })
 }
